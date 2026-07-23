@@ -41,7 +41,12 @@ If a required dependency or key is unavailable, the tool is recorded as skipped 
 
 ## Scoring and source validity
 
-Most checks are weighted text probes. A case can also require minimum output length, an output artifact, or a maximum runtime. The score is the matched weight divided by the available weight.
+Most checks are weighted text probes. A case can also require minimum output
+length, an output artifact, or a maximum runtime. Search cases use
+`contains_in_top` to reward an expected authoritative source again when it
+appears within a declared rank cutoff; ordinary `contains` still measures
+first-page coverage. The score is the matched weight divided by the available
+weight.
 
 The runner performs a conservative error-page check before scoring. Small outputs that clearly resemble a 404 or equivalent error page are marked `invalid_source` and excluded from averages. This protects against a common false result: matching a probe in a page's navigation or error chrome rather than retrieving the requested source.
 

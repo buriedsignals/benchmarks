@@ -15,6 +15,7 @@ import urllib.request
 
 EXA_URL = "https://api.exa.ai/search"
 NUM_RESULTS = 10
+MAX_EXCERPT_CHARS = 1200
 
 
 def main() -> int:
@@ -56,8 +57,12 @@ def main() -> int:
         date = r.get("publishedDate") or ""
         if date:
             dated += 1
-        snippet = (r.get("text") or "").replace("\n", " ").strip()[:240]
-        print(f"#{i} {title}\n{url}\n{date}\n{snippet}\n")
+        highlights = r.get("highlights") or []
+        excerpt = "\n".join(str(value) for value in highlights if value)
+        if not excerpt:
+            excerpt = r.get("text") or ""
+        excerpt = excerpt.replace("\n", " ").strip()[:MAX_EXCERPT_CHARS]
+        print(f"#{i} {title}\n{url}\n{date}\n{excerpt}\n")
     cost = (data.get("costDollars") or {}).get("total")
     cost_str = f"{cost:.4f}" if isinstance(cost, (int, float)) else "0"
     print(f"[search metrics] cost={cost_str} dated={dated}/{len(results)}", file=sys.stderr)

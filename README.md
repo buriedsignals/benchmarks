@@ -52,6 +52,9 @@ python3 -m benchmarkers.cli doctor --allow-network --allow-paid
 python3 -m benchmarkers.cli run --category scraping --allow-network --allow-paid
 ```
 
+The latest focused search-provider decision is the
+[July 23, 2026 Firecrawl vs Exa vs SearXNG benchmark](docs/search-provider-benchmark-2026-07-23.md).
+
 Copy `.env.example` to `.env` to configure an API-backed tool. Never commit keys. See the [methodology](docs/methodology.md#tool-access-and-cost) for the environment variables and cost rules.
 
 ## Use the results carefully

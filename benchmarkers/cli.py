@@ -192,6 +192,8 @@ def score_output(
     matched = 0.0
     possible = 0.0
     details = []
+    ranked_blocks = re.split(r"(?=^#\d+\s)", stdout, flags=re.M)
+    ranked_blocks = [block for block in ranked_blocks if re.match(r"^#\d+\s", block)]
     for probe in probes:
         weight = float(probe.get("weight", 1.0))
         possible += weight
@@ -199,6 +201,10 @@ def score_output(
         ok = False
         if kind == "contains":
             ok = probe["value"].lower() in stdout.lower()
+        elif kind == "contains_in_top":
+            top = max(1, int(probe.get("top", 3)))
+            ranked_output = "".join(ranked_blocks[:top])
+            ok = probe["value"].lower() in ranked_output.lower()
         elif kind == "regex":
             ok = re.search(probe["value"], stdout, flags=re.I | re.M) is not None
         elif kind == "min_chars":
@@ -777,6 +783,8 @@ def render_html(payload: dict[str, Any]) -> str:
             value = str(probe.get("value", ""))
             if kind == "contains":
                 labels.append(f"must contain: {value}")
+            elif kind == "contains_in_top":
+                labels.append(f"top {probe.get('top', 3)} must contain: {value}")
             elif kind == "regex":
                 labels.append(f"pattern: {value}")
             elif kind == "min_chars":
@@ -925,10 +933,10 @@ def render_html(payload: dict[str, Any]) -> str:
                 "than the full page - read their scores as preservation, not quality."
             ),
             "search": (
-                "Coverage = share of the canonical sources a reporter expects on the "
-                "first page (discovery only, no scraping). SearXNG (free, self-hosted) "
-                "matches paid Exa and Firecrawl on relevance but returns per-result "
-                "dates far less often - the open gap for recency-driven beat monitoring."
+                "Coverage rewards canonical sources anywhere in the first page and "
+                "weights primary sources again when they rank in the top five. Search "
+                "adapters retain up to 1,200 characters of provider-supplied excerpts; "
+                "discovery does not trigger separate page scraping."
             ),
             "pdf_extraction": (
                 "Page-capped OCR (Surya, Marker) and extraction tools (LangExtract) "

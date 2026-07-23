@@ -17,6 +17,7 @@ from collections import Counter
 
 BASE = os.environ.get("SEARXNG_URL", "http://localhost:8899").rstrip("/")
 NUM_RESULTS = 10
+MAX_EXCERPT_CHARS = 1200
 
 
 def main() -> int:
@@ -40,8 +41,8 @@ def main() -> int:
         date = r.get("publishedDate") or ""
         if date:
             dated += 1
-        snippet = (r.get("content") or "").replace("\n", " ").strip()[:240]
-        print(f"#{i} {title}\n{url_}\n{date}\n{snippet}\n")
+        excerpt = (r.get("content") or "").replace("\n", " ").strip()[:MAX_EXCERPT_CHARS]
+        print(f"#{i} {title}\n{url_}\n{date}\n{excerpt}\n")
     engines = Counter(r.get("engine") for r in results)
     eng = ",".join(f"{k}:{v}" for k, v in engines.items())
     print(f"[search metrics] cost=0 dated={dated}/{len(results)} engines={eng}", file=sys.stderr)

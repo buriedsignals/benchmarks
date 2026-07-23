@@ -8,6 +8,7 @@
       "task": "Run a web search and surface the authoritative sources a reporter needs to investigate Wagner Group sanctions circumvention.",
       "prompt": "Find primary and analytical sources on Wagner Group shell companies and sanctions evasion.",
       "probes": [
+        { "kind": "contains_in_top", "value": "home.treasury.gov", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "home.treasury.gov", "weight": 2 },
         { "kind": "contains", "value": "atlanticcouncil.org", "weight": 1 }
       ],
@@ -20,6 +21,7 @@
       "task": "Run a web search and surface the regulator and financial-press coverage of the Greensill / Credit Suisse collapse.",
       "prompt": "Find the Swiss regulator statement and quality financial-press coverage of the Greensill collapse.",
       "probes": [
+        { "kind": "contains_in_top", "value": "finma.ch", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "finma.ch", "weight": 2 },
         { "kind": "contains", "value": "wsj.com", "weight": 1 }
       ],
@@ -32,6 +34,7 @@
       "task": "Run a web search and surface an official Swiss source plus a substantive legal analysis of the revised FADP.",
       "prompt": "Find official and legal-analysis sources on the revised Swiss Federal Act on Data Protection.",
       "probes": [
+        { "kind": "contains_in_top", "value": "admin.ch", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "admin.ch", "weight": 2 },
         { "kind": "contains", "value": "dlapiperdataprotection.com", "weight": 1 }
       ],
@@ -44,6 +47,7 @@
       "task": "Run a web search and surface the canonical documentation plus a working code source for Playwright request interception.",
       "prompt": "Find the official Playwright docs and a code source for intercepting network requests in Python.",
       "probes": [
+        { "kind": "contains_in_top", "value": "playwright.dev", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "playwright.dev", "weight": 2 },
         { "kind": "contains", "value": "github.com", "weight": 1 }
       ],
@@ -56,6 +60,7 @@
       "task": "Run a web search and surface the GIJN guide plus a concrete OSINT tool source.",
       "prompt": "Find the Global Investigative Journalism Network guide and a hands-on OSINT toolkit.",
       "probes": [
+        { "kind": "contains_in_top", "value": "gijn.org", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "gijn.org", "weight": 2 },
         { "kind": "contains", "value": "github.com", "weight": 1 }
       ],
@@ -68,6 +73,7 @@
       "task": "Run a web search and surface an official UK source plus quality national-press coverage of housing policy.",
       "prompt": "Find official and national-press sources on current UK housing policy.",
       "probes": [
+        { "kind": "contains_in_top", "value": "gov.uk", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "gov.uk", "weight": 2 },
         { "kind": "contains", "value": "theguardian.com", "weight": 1 }
       ],
@@ -80,6 +86,7 @@
       "task": "Run a web search and surface the specialist journalism-research sources covering AI in newsrooms.",
       "prompt": "Find the leading journalism-research sources on AI adoption in newsrooms.",
       "probes": [
+        { "kind": "contains_in_top", "value": "reutersinstitute.politics.ox.ac.uk", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "reutersinstitute.politics.ox.ac.uk", "weight": 2 },
         { "kind": "contains", "value": "journalistsresource.org", "weight": 1 }
       ],
@@ -92,10 +99,63 @@
       "task": "Run a web search and surface an official UK source plus quality national-press coverage of renewable-energy policy.",
       "prompt": "Find official and national-press sources on UK renewable-energy and net-zero policy.",
       "probes": [
+        { "kind": "contains_in_top", "value": "gov.uk", "top": 5, "weight": 2 },
         { "kind": "contains", "value": "gov.uk", "weight": 2 },
         { "kind": "contains", "value": "theguardian.com", "weight": 1 }
       ],
       "difficulty": "Second beat-style topic+country query; also a geo-drift check (Canada/US renewable coverage scores nothing)."
+    },
+    {
+      "id": "sweden_renewable_energy",
+      "title": "Swedish renewable-energy policy sources",
+      "input": { "query": "Sweden renewable energy policy wind solar grid" },
+      "task": "Run a country+topic Beat-style search and surface Swedish government and energy-authority sources.",
+      "prompt": "Find authoritative Swedish sources on renewable-energy, wind, solar, and grid policy.",
+      "probes": [
+        { "kind": "contains_in_top", "value": "regeringen.se", "top": 5, "weight": 2 },
+        { "kind": "contains", "value": "regeringen.se", "weight": 2 },
+        { "kind": "contains", "value": "energimyndigheten.se", "weight": 1 }
+      ],
+      "difficulty": "Localized country+topic retrieval where authoritative Swedish-language sources should outrank generic global explainers."
+    },
+    {
+      "id": "stockholm_school_budget",
+      "title": "Stockholm municipal school-budget sources",
+      "input": { "query": "Stockholm municipal school budget council decision education funding" },
+      "task": "Run a city+civic Beat-style search and surface the City of Stockholm plus substantive local coverage.",
+      "prompt": "Find official Stockholm school-budget decisions and credible local reporting.",
+      "probes": [
+        { "kind": "contains_in_top", "value": "start.stockholm", "top": 5, "weight": 2 },
+        { "kind": "contains", "value": "start.stockholm", "weight": 2 },
+        { "kind": "contains", "value": "mitti.se", "weight": 1 }
+      ],
+      "difficulty": "Tests city-level locality and civic-source discovery rather than broad Swedish education coverage."
+    },
+    {
+      "id": "london_housing_policy",
+      "title": "London housing-policy sources",
+      "input": { "query": "London affordable housing planning reform tenant rights policy" },
+      "task": "Run a city+topic Beat-style search and surface London government material plus quality reporting.",
+      "prompt": "Find London-specific official and editorial sources on housing policy and planning.",
+      "probes": [
+        { "kind": "contains_in_top", "value": "london.gov.uk", "top": 5, "weight": 2 },
+        { "kind": "contains", "value": "london.gov.uk", "weight": 2 },
+        { "kind": "contains", "value": "bbc.co.uk", "weight": 1 }
+      ],
+      "difficulty": "Distinguishes London-specific civic evidence from UK-wide policy and commercial property listings."
+    },
+    {
+      "id": "pontresina_local_government",
+      "title": "Pontresina local-government sources",
+      "input": { "query": "Pontresina Gemeinde Politik Polizei lokale Nachrichten" },
+      "task": "Run a sparse Swiss-locality Beat-style search and surface cantonal or municipal sources plus the local newspaper.",
+      "prompt": "Find official and local-news sources covering government or policing in Pontresina.",
+      "probes": [
+        { "kind": "contains_in_top", "value": "gr.ch", "top": 5, "weight": 2 },
+        { "kind": "contains", "value": "gr.ch", "weight": 2 },
+        { "kind": "contains", "value": "engadinerpost.ch", "weight": 1 }
+      ],
+      "difficulty": "Sparse-village retrieval where tourism pages are abundant and genuine civic reporting is comparatively rare."
     }
   ]
 }

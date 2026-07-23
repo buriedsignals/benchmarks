@@ -7,14 +7,18 @@ Shells out to the `firecrawl` CLI (`firecrawl search <q> --limit 10 --json`),
 prints a normalized result list to stdout, and reports
 `[search metrics] credits=<n> dated=<n>/<total>` to stderr. Firecrawl search
 (discovery only, no --scrape) bills ~2 credits per 10-result query (measured
-2026-07-08); no per-call credit field is returned in the JSON, so it is
-recorded as the observed constant.
+2026-07-08). Since the 2026-07-22 relevance-model upgrade, `description`
+contains a query-relevant excerpt and can be substantially longer than an
+ordinary search snippet, so retain enough of it to evaluate excerpt quality.
+No per-call credit field is returned by CLI 1.9.8, so cost is recorded as the
+observed constant.
 """
 import json
 import subprocess
 import sys
 
 CREDITS_PER_SEARCH = 2  # measured: 12 credits / 6 searches at --limit 10
+MAX_EXCERPT_CHARS = 1200
 
 
 def main() -> int:
@@ -36,14 +40,17 @@ def main() -> int:
     data = json.loads(proc.stdout)
     web = (data.get("data") or {}).get("web", []) or []
     dated = 0
-    for i, r in enumerate(web, 1):
+    for fallback_position, r in enumerate(web, 1):
+        position = r.get("position") or fallback_position
         url = r.get("url", "")
         title = r.get("title") or ""
-        date = r.get("date") or ""
+        metadata = r.get("metadata") or {}
+        date = r.get("date") or metadata.get("publishedTime") or ""
         if date:
             dated += 1
-        snippet = (r.get("description") or "").replace("\n", " ").strip()[:240]
-        print(f"#{i} {title}\n{url}\n{date}\n{snippet}\n")
+        excerpt = (r.get("markdown") or r.get("description") or "")
+        excerpt = excerpt.replace("\n", " ").strip()[:MAX_EXCERPT_CHARS]
+        print(f"#{position} {title}\n{url}\n{date}\n{excerpt}\n")
     print(f"[search metrics] credits={CREDITS_PER_SEARCH} dated={dated}/{len(web)}", file=sys.stderr)
     return 0
 
