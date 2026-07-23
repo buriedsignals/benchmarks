@@ -28,7 +28,7 @@ def main() -> int:
     query = sys.argv[1]
     try:
         proc = subprocess.run(
-            ["firecrawl", "search", query, "--limit", "10", "--json"],
+            ["firecrawl", "search", query, "--sources", "web", "--limit", "10", "--json"],
             capture_output=True, text=True, timeout=80,
         )
     except Exception as exc:  # noqa: BLE001 - surface any failure to the harness

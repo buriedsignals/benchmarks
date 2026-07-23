@@ -118,6 +118,8 @@ def build_variables(
     for key, value in input_data.items():
         if key == "path":
             variables[key] = str((ROOT / value).resolve())
+        elif isinstance(value, (dict, list)):
+            variables[key] = json.dumps(value, ensure_ascii=False)
         else:
             variables[key] = str(value)
     return variables
@@ -298,19 +300,37 @@ def adapter_metrics(stderr: str) -> dict[str, Any]:
     exa_match = re.search(r"\[exa metrics\]\s+cost=([0-9.]+)", stderr)
     if exa_match:
         metrics["cost_dollars"] = float(exa_match.group(1))
-    search_match = re.search(r"\[search metrics\]([^\n]*)", stderr)
+    search_match = re.search(r"\[(?:search|bench) metrics\]([^\n]*)", stderr)
     if search_match:
         segment = search_match.group(1)
-        cost = re.search(r"cost=([0-9.]+)", segment)
+        cost = re.search(r"\bcost=([0-9.]+)", segment)
         if cost:
             metrics["cost_dollars"] = float(cost.group(1))
-        credits = re.search(r"credits=(\d+)", segment)
+        micro = re.search(r"\bcost_micro_usd=(\d+)", segment)
+        if micro:
+            metrics["cost_micro_usd"] = int(micro.group(1))
+            if "cost_dollars" not in metrics:
+                metrics["cost_dollars"] = metrics["cost_micro_usd"] / 1_000_000.0
+        credits = re.search(r"\bcredits=([0-9.]+)", segment)
         if credits:
-            metrics["credits"] = int(credits.group(1))
-        dated = re.search(r"dated=(\d+)/(\d+)", segment)
+            raw_credits = credits.group(1)
+            metrics["credits"] = float(raw_credits) if "." in raw_credits else int(raw_credits)
+        rows = re.search(r"\brows=(\d+)", segment)
+        if rows:
+            metrics["rows"] = int(rows.group(1))
+        pages = re.search(r"\bpages=(\d+)", segment)
+        if pages:
+            metrics["pages"] = int(pages.group(1))
+        dated = re.search(r"\bdated=(\d+)/(\d+)", segment)
         if dated:
             metrics["dated"] = int(dated.group(1))
             metrics["dated_total"] = int(dated.group(2))
+        newest_ts = re.search(r"\bnewest_ts=([^\s]+)", segment)
+        if newest_ts and newest_ts.group(1).lower() != "none":
+            metrics["newest_ts"] = newest_ts.group(1)
+        cached = re.search(r"\bcached=(true|false)", segment, flags=re.I)
+        if cached:
+            metrics["cached"] = cached.group(1).lower() == "true"
     return metrics
 
 
@@ -725,6 +745,8 @@ def render_html(payload: dict[str, Any]) -> str:
             "browser_automation": "Browser Automation",
             "scraping": "Scraping",
             "search": "Search",
+            "knowledge_search": "Knowledge & Structured Search",
+            "social_collection": "Social Media Collection",
         }
         return titles.get(category, category.replace("_", " ").title())
 
@@ -749,6 +771,11 @@ def render_html(payload: dict[str, Any]) -> str:
             return case.get(
                 "task",
                 "Run a web search and score whether the authoritative sources a reporter needs appear in the results.",
+            )
+        if category in {"knowledge_search", "social_collection"}:
+            return case.get(
+                "task",
+                "Run the configured investigative lookup and verify returned records, freshness, and source fields.",
             )
         return "Run the configured source task and score against relevance probes."
 
@@ -841,7 +868,14 @@ def render_html(payload: dict[str, Any]) -> str:
     category_sections = []
 
     # Scraping leads the report; the same order applies to the overview rows.
-    category_order = ["scraping", "search", "browser_automation", "pdf_extraction"]
+    category_order = [
+        "scraping",
+        "search",
+        "knowledge_search",
+        "social_collection",
+        "browser_automation",
+        "pdf_extraction",
+    ]
 
     def category_rank(category: str) -> tuple[int, str]:
         try:
@@ -939,8 +973,20 @@ def render_html(payload: dict[str, Any]) -> str:
                 "discovery does not trigger separate page scraping."
             ),
             "pdf_extraction": (
-                "Page-capped OCR (Surya, Marker) and extraction tools (LangExtract) "
-                "trade the min-chars probes for speed or precision by design."
+                "OCRia-nano-1 and pdftotext ran on all 5 PDFs (3 full digital manuals + 2 image-only scans where pdftotext scores 0%). "
+                "Firecrawl /v2/parse and SpecStream PDF ran on the 2 image-only scans only; July baselines (Docling, Fireparse, Extend, LlamaParse, Marker, Surya, LangExtract) ran on the 3 digital manuals only. "
+                "Page-capped OCR (Surya, Marker) and extraction tools (LangExtract) trade min-chars probes for speed or precision by design."
+            ),
+            "knowledge_search": (
+                "Compares structured provider lookups (Firecrawl Alexandria) against live web "
+                "search and research APIs (Exa, SpecStream) across entities, registries, "
+                "official time series, and non-US coverage gaps (Alexandria has no Swiss Zefix provider; "
+                "SpecStream research quick failed 7/8 with backend ModelError)."
+            ),
+            "social_collection": (
+                "Bounded public social-media collection (<=25 items per call) across X, Instagram, TikTok, Facebook, and LinkedIn. "
+                "treg.to ($0.0075 total) and Firecrawl Alexandria (10 credits) both returned 100% live structured posts; "
+                "SpecStream (web fallback) hit login walls or stale top tweets on most platforms. Platform ToS caveats apply."
             ),
         }
         fairness_html = (

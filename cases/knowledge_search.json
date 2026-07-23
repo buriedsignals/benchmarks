@@ -1,0 +1,170 @@
+{
+  "category": "knowledge_search",
+  "cases": [
+    {
+      "id": "wiki_credit_suisse_entity",
+      "title": "Encyclopedic entity profile: Credit Suisse",
+      "input": {
+        "query": "Credit Suisse founding year headquarters UBS acquisition 2023",
+        "alexandria_tool": "wikipedia/articles/structured-contents",
+        "alexandria_options": {
+          "name": "Credit_Suisse",
+          "project": "enwiki"
+        }
+      },
+      "task": "Retrieve structured background facts on Credit Suisse (founding year 1856, Zurich headquarters, UBS takeover in 2023).",
+      "prompt": "Provide verified reference facts on Credit Suisse: founding year (1856), Zurich headquarters, and the 2023 UBS acquisition.",
+      "probes": [
+        {"kind": "contains", "value": "1856", "weight": 2},
+        {"kind": "contains", "value": "Zurich", "weight": 1},
+        {"kind": "contains", "value": "UBS", "weight": 2},
+        {"kind": "contains", "value": "2023", "weight": 1}
+      ],
+      "difficulty": "Encyclopedic entity lookup where Alexandria's Wikimedia Enterprise structured-contents provider returns pre-parsed infoboxes and sections."
+    },
+    {
+      "id": "companies_house_openai_structured",
+      "title": "UK corporate registry lookup: OPENAI UK LTD",
+      "input": {
+        "query": "OPENAI UK LTD UK Companies House 14367667 incorporation date address",
+        "alexandria_tool": "find-and-update-company-information-service-gov-uk/companies/search",
+        "alexandria_options": {
+          "query": "OPENAI UK LTD",
+          "kind": "companies",
+          "page": 1
+        }
+      },
+      "task": "Retrieve authoritative UK Companies House registry fields for OPENAI UK LTD (company number 14367667, incorporation date, registered office).",
+      "prompt": "Find the official UK Companies House record for OPENAI UK LTD including company number, incorporation date, status, and registered address.",
+      "probes": [
+        {"kind": "contains", "value": "OPENAI UK LTD", "weight": 2},
+        {"kind": "contains", "value": "14367667", "weight": 2},
+        {"kind": "contains", "value": "2022", "weight": 1},
+        {"kind": "contains", "value": "Broadway", "weight": 1}
+      ],
+      "difficulty": "Structured corporate registry lookup comparing Alexandria's direct Companies House provider against web search."
+    },
+    {
+      "id": "opensanctions_abramovich_structured",
+      "title": "Sanctions & PEP screening: Roman Abramovich",
+      "input": {
+        "query": "OpenSanctions Roman Abramovich Q171428 sanctions PEP Russia",
+        "alexandria_tool": "opensanctions-org/sanctions-screening/search_entities",
+        "alexandria_options": {
+          "q": "Roman Abramovich",
+          "schema": "Person"
+        }
+      },
+      "task": "Screen Roman Abramovich against OpenSanctions and return entity ID, sanctions/PEP status, and jurisdiction context.",
+      "prompt": "Return OpenSanctions screening details for Roman Abramovich including canonical entity ID, sanctions/PEP classifications, and country links.",
+      "probes": [
+        {"kind": "contains", "value": "Abramovich", "weight": 2},
+        {"kind": "contains", "value": "Q171428", "weight": 2},
+        {"kind": "contains", "value": "sanction", "weight": 2},
+        {"kind": "contains", "value": "pep", "weight": 1}
+      ],
+      "difficulty": "Structured sanctions screening where Alexandria calls OpenSanctions directly vs web search returning secondary snippets."
+    },
+    {
+      "id": "fred_us_unemployment_realtime",
+      "title": "Live macroeconomic time series: US UNRATE (2026)",
+      "input": {
+        "query": "FRED UNRATE US unemployment rate latest 2026 monthly series",
+        "alexandria_tool": "fred/series/observations",
+        "alexandria_options": {
+          "series_id": "UNRATE",
+          "sort_order": "desc",
+          "limit": 6
+        }
+      },
+      "task": "Retrieve the latest 2026 US unemployment rate (UNRATE) observations with exact dates and numeric values from FRED.",
+      "prompt": "What are the most recent 2026 monthly US unemployment rate (FRED UNRATE) figures and observation dates?",
+      "probes": [
+        {"kind": "regex", "value": "2026-(?:0[6-9]|1[0-2])", "weight": 3},
+        {"kind": "regex", "value": "\\b[3-6]\\.[0-9]\\b", "weight": 2},
+        {"kind": "contains", "value": "2026", "weight": 1}
+      ],
+      "difficulty": "Real-time freshness test: checks whether each tool surfaces late-2026 official observations rather than stale 2024/2025 commentary."
+    },
+    {
+      "id": "us_gov_cta_beneficial_ownership",
+      "title": "US primary legal/regulatory lookup: Corporate Transparency Act",
+      "input": {
+        "query": "Corporate Transparency Act beneficial ownership reporting FinCEN 31 CFR 1010.380",
+        "alexandria_tool": "firecrawl/gov",
+        "alexandria_options": {
+          "query": "Corporate Transparency Act beneficial ownership reporting FinCEN 31 CFR 1010.380",
+          "limit": 10
+        }
+      },
+      "task": "Surface primary US legal/regulatory text on FinCEN beneficial ownership reporting under the Corporate Transparency Act.",
+      "prompt": "Find primary US regulatory or statutory sources on Corporate Transparency Act beneficial ownership reporting (FinCEN, 31 CFR 1010.380).",
+      "probes": [
+        {"kind": "contains", "value": "FinCEN", "weight": 2},
+        {"kind": "contains", "value": "beneficial ownership", "weight": 2},
+        {"kind": "regex", "value": "1010\\.380|31 U\\.S\\.C\\.|5336|gov", "weight": 2}
+      ],
+      "difficulty": "Tests Firecrawl's dedicated Government Index (`firecrawl gov`) against Exa and SpecStream on primary US legal material."
+    },
+    {
+      "id": "research_llm_fact_checking_papers",
+      "title": "Scientific literature lookup: LLM fact-checking benchmarks",
+      "input": {
+        "query": "automated fact checking large language models claim verification benchmark arXiv",
+        "alexandria_tool": "firecrawl/research",
+        "alexandria_options": {
+          "query": "automated fact checking large language models claim verification benchmark",
+          "limit": 10
+        }
+      },
+      "task": "Surface peer-reviewed or preprint research papers (with arXiv/DOI/PMID IDs and abstracts) on LLM-assisted fact checking.",
+      "prompt": "Find academic research papers with arXiv or DOI identifiers evaluating large language models on automated fact-checking and claim verification.",
+      "probes": [
+        {"kind": "regex", "value": "arxiv|doi:|pmid:", "weight": 2},
+        {"kind": "contains", "value": "fact", "weight": 2},
+        {"kind": "contains", "value": "verification", "weight": 1},
+        {"kind": "contains", "value": "claim", "weight": 1}
+      ],
+      "difficulty": "Tests Firecrawl's Research Paper Index (`firecrawl research search-papers`) against Exa and SpecStream."
+    },
+    {
+      "id": "swiss_zefix_ubs_coverage_gap",
+      "title": "Non-US registry coverage gap: Swiss Zefix (UBS Group AG)",
+      "input": {
+        "query": "UBS Group AG Zefix CHE-395.345.924 Zurich commercial register",
+        "alexandria_tool": "",
+        "alexandria_options": {}
+      },
+      "task": "Retrieve Swiss commercial register (Zefix) identity for UBS Group AG (UID CHE-395.345.924, Zurich). Tests geographic coverage gaps where Alexandria has no dedicated provider.",
+      "prompt": "Find the Swiss commercial register (Zefix) details for UBS Group AG including its UID (CHE-395.345.924) and registered seat in Zurich.",
+      "probes": [
+        {"kind": "contains", "value": "UBS Group AG", "weight": 2},
+        {"kind": "regex", "value": "CHE[-.]?395\\.?345\\.?924", "weight": 2},
+        {"kind": "contains", "value": "Zurich", "weight": 1},
+        {"kind": "regex", "value": "zefix|moneyhouse|shab|ch", "weight": 1}
+      ],
+      "difficulty": "Explicit coverage-gap control: verified via `firecrawl search alexandria` on 2026-12-10 that Alexandria has no Swiss Zefix provider; Exa and SpecStream must fall back to live web sources."
+    },
+    {
+      "id": "realtime_ocria_nano_release",
+      "title": "Recent technical release freshness: LlamaIndex OCRia-nano-1 (Nov 2026)",
+      "input": {
+        "query": "LlamaIndex OCRia-nano-1 LiteParse 8.1M parameters November 2026",
+        "alexandria_tool": "firecrawl/research",
+        "alexandria_options": {
+          "query": "OCRia-nano-1 LiteParse 8.1M document parsing LlamaIndex",
+          "limit": 10
+        }
+      },
+      "task": "Test recency and factual recall on a release published ~17 days ago (Nov 23, 2026): OCRia-nano-1 (8.1M params, LiteParse, 426ms/page).",
+      "prompt": "What is LlamaIndex's OCRia-nano-1 (parameter count, CLI tool LiteParse, speed, and release date)?",
+      "probes": [
+        {"kind": "contains", "value": "OCRia-nano-1", "weight": 2},
+        {"kind": "contains", "value": "LiteParse", "weight": 2},
+        {"kind": "contains", "value": "8.1", "weight": 1},
+        {"kind": "regex", "value": "426|2026", "weight": 1}
+      ],
+      "difficulty": "17-day-old release freshness check separating live web engines (Exa, SpecStream) from indexed academic/knowledge providers."
+    }
+  ]
+}

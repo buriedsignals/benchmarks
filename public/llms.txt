@@ -1,6 +1,6 @@
 # Buried Signals Benchmarks
 
-> Public benchmarks of tools used in open-source investigation: PDF extraction, browser automation, web scraping, and search. The site also preserves a completed July 2026 OSINT language-model study.
+> Public benchmarks of tools used in open-source investigation: web scraping, search, knowledge lookup, social media collection, browser automation, and PDF/OCR extraction. The site also preserves a completed July 2026 OSINT language-model study.
 
 ## What this site tells you
 

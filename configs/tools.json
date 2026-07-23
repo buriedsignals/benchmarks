@@ -443,7 +443,8 @@
       "id": "exa_search",
       "label": "Exa search",
       "categories": [
-        "search"
+        "search",
+        "knowledge_search"
       ],
       "requires_env": [
         "EXA_API_KEY"
@@ -474,7 +475,7 @@
     },
     {
       "id": "firecrawl_search",
-      "label": "Firecrawl search",
+      "label": "Firecrawl search (web)",
       "categories": [
         "search"
       ],
@@ -487,6 +488,184 @@
         "python3",
         "scripts/adapters/firecrawl_search.py",
         "{query}"
+      ]
+    },
+    {
+      "id": "specstream_search",
+      "label": "SpecStream search (standard)",
+      "categories": [
+        "search",
+        "knowledge_search"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_search.py",
+        "{query}",
+        "standard"
+      ]
+    },
+    {
+      "id": "specstream_search_fast",
+      "label": "SpecStream search (fast)",
+      "categories": [
+        "search"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_search.py",
+        "{query}",
+        "fast"
+      ]
+    },
+    {
+      "id": "specstream_extract",
+      "label": "SpecStream extract",
+      "categories": [
+        "scraping"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_extract.py",
+        "{url}"
+      ]
+    },
+    {
+      "id": "specstream_pdf",
+      "label": "SpecStream extract (PDF)",
+      "categories": [
+        "pdf_extraction"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_extract.py",
+        "--pdf",
+        "{path}"
+      ]
+    },
+    {
+      "id": "specstream_research_quick",
+      "label": "SpecStream research (quick)",
+      "categories": [
+        "knowledge_search"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_research.py",
+        "{prompt}",
+        "{timeout_seconds}"
+      ]
+    },
+    {
+      "id": "firecrawl_alexandria",
+      "label": "Firecrawl Alexandria",
+      "categories": [
+        "knowledge_search",
+        "social_collection"
+      ],
+      "requires_executables": [
+        "firecrawl"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/firecrawl_alexandria.py",
+        "{alexandria_tool}",
+        "{alexandria_options}"
+      ]
+    },
+    {
+      "id": "treg_social",
+      "label": "treg.to social",
+      "categories": [
+        "social_collection"
+      ],
+      "requires_executables": [
+        "treg"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/treg_social.py",
+        "{treg_endpoint}",
+        "{treg_fields}"
+      ]
+    },
+    {
+      "id": "specstream_social",
+      "label": "SpecStream (web fallback)",
+      "categories": [
+        "social_collection"
+      ],
+      "requires_env": [
+        "SPECSTREAM_API_KEY"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/specstream_social.py",
+        "{specstream_mode}",
+        "{specstream_target}"
+      ]
+    },
+    {
+      "id": "ocria_nano",
+      "label": "OCRia-nano-1 (LiteParse)",
+      "categories": [
+        "pdf_extraction"
+      ],
+      "requires_executables": [
+        "lit"
+      ],
+      "command": [
+        "python3",
+        "scripts/adapters/ocria_nano_parse.py",
+        "{path}",
+        "{page_range}"
+      ]
+    },
+    {
+      "id": "firecrawl_parse",
+      "label": "Firecrawl /v2/parse",
+      "categories": [
+        "pdf_extraction"
+      ],
+      "requires_executables": [
+        "firecrawl"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/firecrawl_parse.py",
+        "{path}"
       ]
     }
   ]

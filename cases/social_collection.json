@@ -1,0 +1,137 @@
+{
+  "category": "social_collection",
+  "cases": [
+    {
+      "id": "x_profile_bellingcat",
+      "title": "X profile posts: @bellingcat",
+      "input": {
+        "platform": "X",
+        "treg_endpoint": "anyapi.x.user.posts",
+        "treg_fields": {"handle": "bellingcat", "limit": 20},
+        "alexandria_tool": "scrapecreators/x/user-posts",
+        "alexandria_options": {"handle": "bellingcat"},
+        "specstream_mode": "url",
+        "specstream_target": "https://x.com/bellingcat"
+      },
+      "task": "Collect recent public posts from @bellingcat on X with text, timestamps, and post identifiers.",
+      "prompt": "Collect recent public X posts from @bellingcat.",
+      "probes": [
+        {"kind": "contains", "value": "bellingcat", "weight": 2},
+        {"kind": "regex", "value": "202[56]-\\d{2}-\\d{2}|202[56]\\b", "weight": 2},
+        {"kind": "regex", "value": "status/\\d+|\"id\"|\"rest_id\"|\"tweet\"", "weight": 2},
+        {"kind": "min_chars", "value": "1500", "weight": 1}
+      ],
+      "difficulty": "Public institutional X account. Compares treg (anyapi), Firecrawl Alexandria (scrapecreators), and SpecStream (/v1/extract)."
+    },
+    {
+      "id": "x_search_opensanctions",
+      "title": "X keyword search: OpenSanctions",
+      "input": {
+        "platform": "X",
+        "treg_endpoint": "anyapi.x.search.posts",
+        "treg_fields": {"query": "OpenSanctions", "queryType": "Latest", "limit": 20},
+        "alexandria_tool": "anyapi/twitter/search",
+        "alexandria_options": {"query": "OpenSanctions", "queryType": "Latest", "limit": 20},
+        "specstream_mode": "search",
+        "specstream_target": "site:x.com OpenSanctions"
+      },
+      "task": "Run a keyword search on X for recent posts mentioning OpenSanctions.",
+      "prompt": "Search X for recent public posts mentioning OpenSanctions.",
+      "probes": [
+        {"kind": "contains", "value": "opensanctions", "weight": 2},
+        {"kind": "regex", "value": "202[56]-\\d{2}-\\d{2}|202[56]\\b", "weight": 2},
+        {"kind": "regex", "value": "status/\\d+|\"id\"|\"created\"", "weight": 2},
+        {"kind": "min_chars", "value": "1000", "weight": 1}
+      ],
+      "difficulty": "Direct apples-to-apples test: both treg and Firecrawl Alexandria route to anyapi for X keyword search, allowing direct cost/latency markup comparison."
+    },
+    {
+      "id": "instagram_profile_bbcnews",
+      "title": "Instagram profile posts: bbcnews",
+      "input": {
+        "platform": "Instagram",
+        "treg_endpoint": "scrapecreators.instagram.user.posts",
+        "treg_fields": {"handle": "bbcnews"},
+        "alexandria_tool": "scrapecreators/instagram/user-posts",
+        "alexandria_options": {"handle": "bbcnews"},
+        "specstream_mode": "url",
+        "specstream_target": "https://www.instagram.com/bbcnews/"
+      },
+      "task": "Collect recent public Instagram posts for @bbcnews with captions, media URLs/codes, and timestamps.",
+      "prompt": "Collect recent public Instagram posts from bbcnews.",
+      "probes": [
+        {"kind": "contains", "value": "bbcnews", "weight": 2},
+        {"kind": "regex", "value": "shortcode|code|instagram\\.com/p/|caption", "weight": 2},
+        {"kind": "regex", "value": "taken_at|timestamp|202[56]", "weight": 2},
+        {"kind": "min_chars", "value": "1500", "weight": 1}
+      ],
+      "difficulty": "Both treg and Firecrawl Alexandria call ScrapeCreators for Instagram posts; directly measures wrapper cost, speed, and whether SpecStream can extract login-walled IG profiles."
+    },
+    {
+      "id": "tiktok_profile_bbcnews",
+      "title": "TikTok profile videos: bbcnews",
+      "input": {
+        "platform": "TikTok",
+        "treg_endpoint": "scrapecreators.x.v3-tiktok-profile-videos",
+        "treg_fields": {"handle": "bbcnews"},
+        "alexandria_tool": "scrapecreators/tiktok/user-videos",
+        "alexandria_options": {"handle": "bbcnews"},
+        "specstream_mode": "url",
+        "specstream_target": "https://www.tiktok.com/@bbcnews"
+      },
+      "task": "Collect recent public TikTok videos from @bbcnews with video IDs, descriptions, and timestamps.",
+      "prompt": "Collect recent public TikTok videos from @bbcnews.",
+      "probes": [
+        {"kind": "contains", "value": "bbcnews", "weight": 2},
+        {"kind": "regex", "value": "aweme_id|video/|\"desc\"|play_count|digg_count", "weight": 2},
+        {"kind": "regex", "value": "create_time|202[56]", "weight": 2},
+        {"kind": "min_chars", "value": "1500", "weight": 1}
+      ],
+      "difficulty": "Tests TikTok anti-bot barriers across treg (ScrapeCreators), Alexandria (ScrapeCreators), and SpecStream."
+    },
+    {
+      "id": "facebook_page_gijn",
+      "title": "Facebook public page posts: GIJN",
+      "input": {
+        "platform": "Facebook",
+        "treg_endpoint": "scrapecreators.x.v1-facebook-profile-posts",
+        "treg_fields": {"url": "https://www.facebook.com/GlobalInvestigativeJournalismNetwork"},
+        "alexandria_tool": "scrapecreators/facebook/profile-posts",
+        "alexandria_options": {"url": "https://www.facebook.com/GlobalInvestigativeJournalismNetwork"},
+        "specstream_mode": "url",
+        "specstream_target": "https://www.facebook.com/GlobalInvestigativeJournalismNetwork"
+      },
+      "task": "Collect recent public posts from the Global Investigative Journalism Network Facebook page.",
+      "prompt": "Collect recent public posts from GIJN's Facebook page.",
+      "probes": [
+        {"kind": "regex", "value": "gijn|investigative|journalism", "weight": 2},
+        {"kind": "regex", "value": "post_id|permalink|facebook\\.com/|\"url\"", "weight": 2},
+        {"kind": "regex", "value": "publish_time|creation_time|202[56]", "weight": 2},
+        {"kind": "min_chars", "value": "800", "weight": 1}
+      ],
+      "difficulty": "Facebook public pages aggressively gate non-authenticated scrapers; compares dedicated collectors vs SpecStream."
+    },
+    {
+      "id": "linkedin_search_osint",
+      "title": "LinkedIn keyword search: investigative journalism OSINT",
+      "input": {
+        "platform": "LinkedIn",
+        "treg_endpoint": "anyapi.linkedin.search.posts",
+        "treg_fields": {"query": "investigative journalism OSINT", "datePosted": "last-month"},
+        "alexandria_tool": "scrapecreators/linkedin/search-posts",
+        "alexandria_options": {"query": "investigative journalism OSINT", "date_posted": "last-month"},
+        "specstream_mode": "search",
+        "specstream_target": "site:linkedin.com/posts \"investigative journalism\" OSINT"
+      },
+      "task": "Search recent public LinkedIn posts discussing investigative journalism and OSINT.",
+      "prompt": "Find recent public LinkedIn posts about investigative journalism and OSINT.",
+      "probes": [
+        {"kind": "contains", "value": "linkedin.com", "weight": 2},
+        {"kind": "regex", "value": "osint|investigative|journalism", "weight": 2},
+        {"kind": "regex", "value": "202[56]|ago|date|posted", "weight": 2},
+        {"kind": "min_chars", "value": "800", "weight": 1}
+      ],
+      "difficulty": "Tests LinkedIn post search across treg (anyapi), Alexandria (scrapecreators), and SpecStream site-scoped search."
+    }
+  ]
+}

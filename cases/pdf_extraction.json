@@ -109,6 +109,90 @@
         }
       ],
       "difficulty": "Image-heavy GIJN guide with concrete OSINT tasks and named investigative organizations."
+    },
+    {
+      "id": "follow_the_money_scanned_ocr",
+      "title": "Follow the Money (rasterized 150-DPI scan, pages 1-5, zero text layer)",
+      "input": {
+        "path": "data/pdf-fixtures/shultz-follow-the-money-p1-5-scanned.pdf",
+        "page_range": "0-4"
+      },
+      "prompt": "OCR the 5 scanned pages of Follow the Money and recover the title, publishing organizations, and resource curse introduction.",
+      "probes": [
+        {
+          "kind": "contains",
+          "value": "Follow the Money",
+          "weight": 2
+        },
+        {
+          "kind": "contains",
+          "value": "International Budget Project",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "resource curse",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "Open Society Institute",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "Revenue Watch",
+          "weight": 1
+        },
+        {
+          "kind": "min_chars",
+          "value": "2500",
+          "weight": 1
+        }
+      ],
+      "difficulty": "Image-only scan (pdftotext returns 0 characters); forces genuine OCR rather than native PDF text-layer reads."
+    },
+    {
+      "id": "gijn_citizen_scanned_ocr",
+      "title": "GIJN Citizen Investigations (rasterized 150-DPI scan, pages 1-5, zero text layer)",
+      "input": {
+        "path": "data/pdf-fixtures/gijn-citizen-p1-5-scanned.pdf",
+        "page_range": "0-4"
+      },
+      "prompt": "OCR the 5 scanned pages of the GIJN Citizen Investigations guide including bullet lists and the Bellingcat case study.",
+      "probes": [
+        {
+          "kind": "contains",
+          "value": "Citizen Investigations",
+          "weight": 2
+        },
+        {
+          "kind": "contains",
+          "value": "Bellingcat",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "Finding out who owns corporations",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "Digging up property records",
+          "weight": 1
+        },
+        {
+          "kind": "contains",
+          "value": "Eliot Higgins",
+          "weight": 1
+        },
+        {
+          "kind": "min_chars",
+          "value": "6000",
+          "weight": 1
+        }
+      ],
+      "difficulty": "Image-only scan with mixed graphics, callout bullets, and multi-column prose (pdftotext returns 0 characters)."
     }
   ]
 }
