@@ -996,19 +996,18 @@ def render_html(payload: dict[str, Any]) -> str:
             ),
             "pdf_extraction": (
                 "OCRia-nano-1 and pdftotext ran on all 5 PDFs (3 full digital manuals + 2 image-only scans where pdftotext scores 0%). "
-                "Firecrawl /v2/parse and SpecStream PDF ran on the 2 image-only scans only; July baselines (Docling, Fireparse, Extend, LlamaParse, Marker, Surya, LangExtract) ran on the 3 digital manuals only. "
+                "Firecrawl /v2/parse and SpecStream extract (PDF) ran on the 2 image-only scans only; July baselines (Extend, LlamaParse, Marker, Surya, LangExtract) ran on the 3 digital manuals only. "
                 "Page-capped OCR (Surya, Marker) and extraction tools (LangExtract) trade min-chars probes for speed or precision by design."
             ),
             "knowledge_search": (
-                "Compares structured provider lookups (Firecrawl Alexandria) against live web "
-                "search and research APIs (Exa, SpecStream) across entities, registries, "
-                "official time series, and non-US coverage gaps (Alexandria has no Swiss Zefix provider; "
-                "SpecStream research quick failed 7/8 with backend ModelError)."
+                "Compares structured information engines (Firecrawl Alexandria) against live web "
+                "search APIs (Exa, SpecStream) across entities, registries, official time series, "
+                "and non-US coverage gaps (Alexandria scored 100% on all 7 covered providers and 0% on Swiss Zefix, which has no provider)."
             ),
             "social_collection": (
-                "Bounded public social-media collection (<=25 items per call) across X, Instagram, TikTok, Facebook, and LinkedIn. "
+                "Bounded public social-media collection (<=25 items per call) across 6 active targets on X, Instagram, TikTok, Facebook, and LinkedIn. "
                 "treg.to ($0.0075 total) and Firecrawl Alexandria (10 credits) both returned 100% live structured posts; "
-                "SpecStream (web fallback) hit login walls or stale top tweets on most platforms. Platform ToS caveats apply."
+                "SpecStream API has no dedicated social collectors so its /v1/web-search and /v1/extract endpoints hit login walls or stale top tweets on most platforms. Platform ToS caveats apply."
             ),
         }
         fairness_html = (

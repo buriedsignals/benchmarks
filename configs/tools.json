@@ -619,7 +619,7 @@
     },
     {
       "id": "specstream_social",
-      "label": "SpecStream (web fallback)",
+      "label": "SpecStream API (web search/extract)",
       "categories": [
         "social_collection"
       ],
