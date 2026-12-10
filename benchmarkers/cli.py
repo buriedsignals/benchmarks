@@ -590,7 +590,12 @@ def cmd_combine(args: argparse.Namespace) -> int:
             path = ROOT / path
         payload = load_json(path)
         inputs.append(rel(path))
-        results.extend(payload.get("results", []))
+        source_ts = payload.get("generated_at")
+        for row in payload.get("results", []):
+            if source_ts and not row.get("run_at"):
+                row = dict(row)
+                row["run_at"] = source_ts
+            results.append(row)
     results, dropped = dedupe_results(results)
     if dropped:
         print(f"Dropped {len(dropped)} duplicate row(s); newest executed results win.")
@@ -697,9 +702,12 @@ def render_html(payload: dict[str, Any]) -> str:
                 "credits": [],
                 "costs": [],
                 "notes": [],
+                "run_dates": [],
             },
         )
         group["runs"] += 1
+        if item.get("run_at"):
+            group["run_dates"].append(str(item["run_at"]))
         status = item["status"]
         group["statuses"][status] = group["statuses"].get(status, 0) + 1
         if score is not None:
@@ -883,6 +891,19 @@ def render_html(payload: dict[str, Any]) -> str:
         except ValueError:
             return (len(category_order), category)
 
+    def vintage_badge(run_dates: list[str]) -> str:
+        if not run_dates:
+            return ""
+        latest_iso = max(run_dates)
+        try:
+            parsed = dt.datetime.fromisoformat(latest_iso.replace("Z", "+00:00"))
+        except ValueError:
+            return ""
+        label = parsed.strftime("%b %Y")
+        is_fresh = parsed.year >= 2026 and parsed.month >= 12
+        cls = "vintage vintage--fresh" if is_fresh else "vintage"
+        return f"<span class='{cls}'>{html.escape(label)}</span>"
+
     for category in sorted(summary, key=category_rank):
         groups = summary[category]
         ordered = sorted(groups.items(), key=lambda item: score_sort(item[1]), reverse=True)
@@ -948,9 +969,10 @@ def render_html(payload: dict[str, Any]) -> str:
             if costs is not None:
                 spend_bits.append(f"${costs:.4f}")
             spend = ", ".join(spend_bits) if spend_bits else "n/a"
+            badge = vintage_badge(group.get("run_dates", []))
             lb_rows.append(
                 "<div class='lb-row'>"
-                f"<span class='lb-name'>{html.escape(tool_label)}</span>"
+                f"<span class='lb-name'><span class='lb-label'>{html.escape(tool_label)}</span>{badge}</span>"
                 "<div class='bar-track'>"
                 f"<div class='bar-fill' style='width:{score_width}%'></div>"
                 "</div>"
@@ -990,17 +1012,19 @@ def render_html(payload: dict[str, Any]) -> str:
             ),
         }
         fairness_html = (
-            f"<p class='meta'>{html.escape(fairness_notes[category])}</p>"
+            f"<p class='section-note'>{html.escape(fairness_notes[category])}</p>"
             if category in fairness_notes
             else ""
         )
+        cat_title = html.escape(category_title(category))
         category_sections.append(
-            "<section class='category'>"
-            "<div class='section-head'>"
-            f"<h2>{html.escape(category_title(category))}</h2>"
-            f"<p>Open the task brief to inspect sources, search flows, and expected evidence.</p>"
-            f"{fairness_html}"
+            f"<section class='category' id='{html.escape(category)}'>"
+            "<div class='file-rule'>"
+            "<span class='file-rule__left'><span class='file-rule__no' aria-hidden='true'></span><span class='file-rule__line'></span></span>"
+            f"<h2 class='section-eyebrow'>{cat_title}</h2>"
+            "<span class='file-rule__right'><span class='file-rule__line'></span><span class='file-rule__reg' aria-hidden='true'></span></span>"
             "</div>"
+            f"<div class='section-intro'>{fairness_html}</div>"
             f"{task_brief_html(category)}"
             "<div class='chart lb lb-tool' aria-label='Tool leaderboard'>"
             + "\n".join(lb_rows)
