@@ -2,6 +2,24 @@
   </main>
   <script>
     (() => {
+      const casebar = document.getElementById("casebar");
+      const pill = document.getElementById("casebar-pill");
+      const menuBtn = document.getElementById("casebar-menu-btn");
+      const drawer = document.getElementById("casebar-drawer");
+      if (casebar && pill && menuBtn && drawer) {
+        const setOpen = (open) => {
+          pill.classList.toggle("is-open", open);
+          menuBtn.classList.toggle("is-open", open);
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          drawer.hidden = !open;
+        };
+        menuBtn.addEventListener("click", () => setOpen(!pill.classList.contains("is-open")));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+        document.addEventListener("click", (e) => { if (!casebar.contains(e.target)) setOpen(false); });
+        window.addEventListener("scroll", () => casebar.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
+      }
+
       const params = new URLSearchParams(window.location.search);
       if (params.has("embed")) {
         document.documentElement.classList.add("is-embedded");

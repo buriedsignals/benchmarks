@@ -134,9 +134,263 @@
       background-image: none;
     }
     html.is-embedded body::before { display: none; }
+    html.is-embedded .casebar,
     html.is-embedded .hero,
     html.is-embedded .bs-property-signal { display: none; }
     html.is-embedded main { padding-top: 8px; padding-bottom: 36px; }
+
+    /* ── 1b. Buried Signals Floating Navigation (matched to bureau/site Header.svelte) ── */
+    .casebar {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .casebar__pill {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 5px;
+      border: 1px solid rgba(245, 242, 237, 0.1);
+      border-radius: 26px;
+      background: rgba(18, 19, 21, 0.86);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8);
+      pointer-events: auto;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .casebar.is-scrolled .casebar__pill {
+      background: rgba(18, 21, 23, 0.9);
+      border-color: rgba(212, 168, 83, 0.18);
+    }
+    .casebar__pill.is-open {
+      background: rgba(18, 19, 21, 0.96);
+      border-color: rgba(220, 174, 85, 0.25);
+    }
+    .casebar__row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .casebar__brand {
+      display: flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+    .casebar__brand:hover { background: rgba(245, 242, 237, 0.06); text-decoration: none; }
+    .casebar__mark { width: 26px; height: auto; display: block; }
+    .casebar__links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .casebar__link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: rgba(245, 242, 237, 0.68);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .casebar__link:hover,
+    .casebar__link:focus-visible {
+      background: rgba(245, 242, 237, 0.07);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .casebar__dot {
+      width: 5px;
+      height: 5px;
+      background: rgba(245, 242, 237, 0.22);
+      transition: background-color 0.2s, box-shadow 0.2s;
+    }
+    .casebar__link:hover .casebar__dot { background: var(--amber); }
+    .casebar__card {
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 50%;
+      width: 220px;
+      margin-left: -110px;
+      pointer-events: none;
+      transform-origin: 50% 0;
+      transform: rotate(calc(var(--tilt) * 4)) translateY(-14px);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease, visibility 0s linear 0.2s;
+    }
+    .casebar__link:hover .casebar__card,
+    .casebar__link:focus-visible .casebar__card {
+      transform: rotate(var(--tilt)) translateY(0);
+      opacity: 1;
+      visibility: visible;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease, visibility 0s;
+    }
+    .casebar__thread {
+      display: block;
+      width: 1px;
+      height: 22px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, rgba(212, 168, 83, 0.2), var(--amber));
+    }
+    .casebar__sheet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 16px 12px;
+      color: #2A2620;
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(0deg, transparent 0 18px, rgba(0, 0, 0, 0.035) 18px 19px);
+      border-radius: 2px;
+      box-shadow: 3px 4px 0 -1px #D6C8AE, 0 18px 36px -10px rgba(0, 0, 0, 0.7);
+      white-space: normal;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .casebar__pin {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F0D08A, var(--amber) 45%, #8C6A28);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+    }
+    .casebar__ref {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #8C6A28;
+    }
+    .casebar__desc {
+      font-family: var(--font);
+      font-size: 0.86rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .casebar__stamp {
+      align-self: flex-end;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border: 1px solid rgba(91, 138, 138, 0.7);
+      border-radius: 2px;
+      color: var(--teal);
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      rotate: -3deg;
+    }
+    .casebar__subscribe {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      margin-left: 4px;
+      padding: 0 18px;
+      color: var(--bg);
+      background: var(--amber);
+      border: 0;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+    .casebar__subscribe:hover { background: #E2B65E; color: var(--bg); text-decoration: none; }
+    .casebar__menu {
+      display: none;
+      place-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .casebar__menu span {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform 0.25s;
+    }
+    .casebar__menu.is-open span:first-child { transform: translateY(3.25px) rotate(45deg); }
+    .casebar__menu.is-open span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+    .casebar__drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .casebar__pill.is-open .casebar__drawer { grid-template-rows: 1fr; }
+    .casebar__drawer-inner { min-height: 0; overflow: hidden; }
+    .casebar__pill.is-open .casebar__drawer-inner {
+      border-top: 1px solid rgba(245, 242, 237, 0.08);
+      margin-top: 5px;
+    }
+    .casebar__menu-list {
+      display: grid;
+      padding: 6px 4px 8px;
+    }
+    .casebar__menu-list a {
+      display: grid;
+      grid-template-columns: 5px minmax(0, 1fr);
+      grid-template-areas: 'dot label' '. desc';
+      column-gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .casebar__menu-list a:hover { background: rgba(245, 242, 237, 0.05); text-decoration: none; }
+    .casebar__menu-list .casebar__dot { grid-area: dot; }
+    .casebar__menu-label {
+      grid-area: label;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .casebar__menu-desc { grid-area: desc; color: var(--muted); font-size: 0.85rem; }
+    @media (max-width: 1080px) {
+      .casebar__link { padding: 10px 10px; letter-spacing: 0.1em; }
+    }
+    @media (max-width: 960px) {
+      .casebar__pill { width: 100%; }
+      .casebar__links { display: none; }
+      .casebar__subscribe { margin-left: auto; }
+      .casebar__menu { display: grid; }
+    }
 
     a {
       color: var(--amber);
@@ -150,7 +404,7 @@
       z-index: 1;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 64px 2rem 88px;
+      padding: 112px 2rem 88px;
     }
 
     /* ── 2. Standalone Hero (matches bureau/site SubpageHero) ── */
@@ -598,7 +852,7 @@
 
     /* ── 7. Responsive ── */
     @media (max-width: 760px) {
-      main { padding: 36px 1rem 56px; }
+      main { padding: 88px 1rem 56px; }
       .stats { grid-template-columns: 1fr; }
       .stat { border-right: 0; border-bottom: 1px solid var(--border); }
       .stat:last-child { border-bottom: 0; }
@@ -626,14 +880,43 @@
   <script src="/shared/property-signal.js" defer></script>
 </head>
 <body>
+  <header class="casebar" id="casebar">
+    <div class="casebar__pill" id="casebar-pill">
+      <div class="casebar__row">
+        <a class="casebar__brand" href="https://buriedsignals.com/" aria-label="Buried Signals, home">
+          <img class="casebar__mark" src="/images/brand/bs-lockup.png" alt="" width="36" height="29">
+        </a>
+        <nav class="casebar__links" aria-label="Main navigation">
+          <a class="casebar__link" href="https://buriedsignals.com/investigations" style="--tilt:-2.2deg"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__label">Investigations</span><span class="casebar__card" aria-hidden="true"><span class="casebar__thread"></span><span class="casebar__sheet"><span class="casebar__pin"></span><span class="casebar__ref">BS-INT-001</span><span class="casebar__desc">Data-driven video investigations</span><span class="casebar__stamp">Open file &rarr;</span></span></span></a>
+          <a class="casebar__link" href="https://buriedsignals.com/join" style="--tilt:1.6deg"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__label">Membership</span><span class="casebar__card" aria-hidden="true"><span class="casebar__thread"></span><span class="casebar__sheet"><span class="casebar__pin"></span><span class="casebar__ref">BS-MEM-002</span><span class="casebar__desc">The Indicator membership tier</span><span class="casebar__stamp">Open file &rarr;</span></span></span></a>
+          <a class="casebar__link" href="https://buriedsignals.com/technology" style="--tilt:-1.2deg"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__label">Technology</span><span class="casebar__card" aria-hidden="true"><span class="casebar__thread"></span><span class="casebar__sheet"><span class="casebar__pin"></span><span class="casebar__ref">BS-TLS-005</span><span class="casebar__desc">The investigation stack, tool by tool</span><span class="casebar__stamp">Open file &rarr;</span></span></span></a>
+          <a class="casebar__link" href="https://buriedsignals.com/consulting" style="--tilt:2deg"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__label">Consulting</span><span class="casebar__card" aria-hidden="true"><span class="casebar__thread"></span><span class="casebar__sheet"><span class="casebar__pin"></span><span class="casebar__ref">BS-CON-004</span><span class="casebar__desc">AI strategy for newsrooms and teams</span><span class="casebar__stamp">Open file &rarr;</span></span></span></a>
+          <a class="casebar__link" href="https://buriedsignals.com/about" style="--tilt:-1.8deg"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__label">About</span><span class="casebar__card" aria-hidden="true"><span class="casebar__thread"></span><span class="casebar__sheet"><span class="casebar__pin"></span><span class="casebar__ref">BS-ABT-007</span><span class="casebar__desc">Mission, vision, and methodology</span><span class="casebar__stamp">Open file &rarr;</span></span></span></a>
+        </nav>
+        <a class="casebar__subscribe" href="https://buriedsignals.com/join">Subscribe</a>
+        <button type="button" class="casebar__menu" id="casebar-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="casebar-drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+      <div class="casebar__drawer" id="casebar-drawer" hidden>
+        <div class="casebar__drawer-inner">
+          <nav class="casebar__menu-list" aria-label="Site menu">
+            <a href="https://buriedsignals.com/investigations"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__menu-label">Investigations</span><span class="casebar__menu-desc">Data-driven video investigations</span></a>
+            <a href="https://buriedsignals.com/join"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__menu-label">Membership</span><span class="casebar__menu-desc">The Indicator membership tier</span></a>
+            <a href="https://buriedsignals.com/technology"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__menu-label">Technology</span><span class="casebar__menu-desc">The investigation stack, tool by tool</span></a>
+            <a href="https://buriedsignals.com/consulting"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__menu-label">Consulting</span><span class="casebar__menu-desc">AI strategy for newsrooms and teams</span></a>
+            <a href="https://buriedsignals.com/about"><span class="casebar__dot" aria-hidden="true"></span><span class="casebar__menu-label">About</span><span class="casebar__menu-desc">Mission, vision, and methodology</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
   <main>
     <header class="hero">
-      <p class="hero__eyebrow">Buried Signals · Benchmarks</p>
-      <h1>How OSINT models and research tools perform on real investigative cases.</h1>
-      <p class="lead">Reproducible tool evaluations across scraping, web search, knowledge lookup, social collection, browser automation, and PDF/OCR — plus our <a href="#decisions">Spotlight decision-model study</a>. Scores measure matched evidence, not output volume.</p>
+      <h1>Investigative Benchmarks</h1>
+      <p class="lead">Reproducible benchmarks for investigative research tools and models. Scores measure matched evidence, not output volume.</p>
       <div class="hero__actions">
         <a class="pill-link" href="https://github.com/buriedsignals/benchmarks" target="_blank" rel="noopener">GitHub repository</a>
-        <a class="pill-link pill-link--subtle" href="decision-model-benchmark-2026-10-28.html">Decision-model study</a>
       </div>
       <div class="stats" aria-label="Benchmark totals">
         <div class="stat"><strong>6</strong><span>Tool categories</span></div>
