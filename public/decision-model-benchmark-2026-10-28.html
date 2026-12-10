@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Spotlight Decision Model Benchmark (Oct 2026)</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--p2:#eef1f6;--ink:#171b24;--i2:#4a5468;--i3:#7b8698;--line:#dde3ec;--l2:#c9d2e0;
+--accent:#c2622f;--closed:#5f7fb2;--open:#2f9e8f;--sov:#c99a3c;--tuned:#c2622f;--good:#2f9e6a;--warn:#c99a3c;--crit:#c04a3c;
+--mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:system-ui,-apple-system,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1118;--panel:#171b24;--p2:#1e2431;--ink:#e8ecf3;--i2:#a4afc2;--i3:#6c7789;--line:#262d3b;--l2:#333c4d;--open:#43b7a6;--sov:#dbb05a;--tuned:#dd7d52;--good:#4cc088;--warn:#dbb05a;--crit:#e0685a;--closed:#7d9bd0}}
+:root[data-theme="dark"]{--bg:#0e1118;--panel:#171b24;--p2:#1e2431;--ink:#e8ecf3;--i2:#a4afc2;--i3:#6c7789;--line:#262d3b;--l2:#333c4d;--open:#43b7a6;--sov:#dbb05a;--tuned:#dd7d52;--good:#4cc088;--warn:#dbb05a;--crit:#e0685a;--closed:#7d9bd0}
+:root[data-theme="light"]{--bg:#f4f6f9;--panel:#fff;--p2:#eef1f6;--ink:#171b24;--i2:#4a5468;--i3:#7b8698;--line:#dde3ec;--l2:#c9d2e0;--good:#2f9e6a;--warn:#c99a3c;--crit:#c04a3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 22px 80px}
+a{color:var(--sov);text-decoration:none}a:hover{text-decoration:underline}
+.back{font-family:var(--mono);font-size:12px;color:var(--i3);display:inline-block;margin-bottom:14px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:680;letter-spacing:-.02em;margin:6px 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--i3)}
+.sub{color:var(--i2);max-width:68ch;margin-top:10px}
+section{margin-top:42px}.sh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:18px}
+.sh .n{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}.sh h2{font-size:19px;font-weight:640;margin:0}
+.sh .note{margin-left:auto;font-size:12px;color:var(--i3);font-family:var(--mono)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.verdict{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px}
+.vc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.vc .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--i3)}
+.vc .v{font-size:15px;font-weight:640;margin-top:6px;line-height:1.35}.vc .v.g{color:var(--good)}.vc .v.c{color:var(--crit)}.vc .v.w{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+thead th{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--i3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--l2);background:var(--panel)}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}.num.st{font-weight:700;color:var(--ink)}.dim{color:var(--i3)}
+.mn{font-weight:600}.mid{display:block;font-family:var(--mono);font-size:10.5px;color:var(--i3)}
+.good{color:var(--good);font-weight:600}.warn{color:var(--warn);font-weight:600}.crit{color:var(--crit);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.g2,.verdict{grid-template-columns:1fr}}
+ul{margin:6px 0;padding-left:20px}li{margin:5px 0;color:var(--i2);font-size:14px}
+</style>
+<link rel="stylesheet" href="/shared/property-signal.css">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable site index">
+<script src="/shared/property-signal.js" defer></script>
+</head><body><div class="wrap">
+<a class="back" href="/">&larr; All benchmarks</a>
+<div class="eyebrow">Buried Signals · Spotlight decision model study · 2026-10-28 · Fixed study</div>
+<h1>Local Liquid d1-2B vs Kev 4B for Spotlight Research triage</h1>
+<p class="sub">Decision models return calibrated typed answers in a single prefill-only pass (zero generated tokens) for Spotlight Research triage questions (source type, assertion, status, fidelity, premise, and clue checks). This fixed study compares a $0 local Mac fine-tune of <code>LiquidAI/d1-2B</code> against a RunPod-tuned <code>Kev 4B</code> on 85 development leads and a sealed 89-lead public holdout (EFF, Linux Foundation, OSI, OpenJS, Rust).</p>
+
+<section><div class="sh"><span class="n">◆</span><h2>The three takeaways</h2></div>
+<div class="verdict">
+<div class="vc"><div class="k">Sealed holdout (n=89)</div><div class="v g">d1-2B beats Kev 4B</div><div class="dim" style="font-size:12.5px;margin-top:6px">0.00 vs 4.49 false clues/100; 88.4% vs 81.2% clue recall; 78% caught on both; 0 lost leads.</div></div>
+<div class="vc"><div class="k">Footprint &amp; speed</div><div class="v g">Half the RAM, ~2× faster</div><div class="dim" style="font-size:12.5px;margin-top:6px">d1-2B peak 6.55 GB / 1.46 s p95 vs Kev 4B 11.9 GB / 2.81 s p95. Trained locally on Apple Silicon for $0.</div></div>
+<div class="vc"><div class="k">Generalisation limit</div><div class="v w">Triage only, weak on premise</div><div class="dim" style="font-size:12.5px;margin-top:6px">Premise clues stayed low for every model (2–3 of 8 on holdout), and tuned d1-2B showed no gain over stock outside triage.</div></div>
+</div></section>
+
+<section><div class="sh"><span class="n">01</span><h2>Sealed holdout (89 leads, 5 public orgs)</h2><span class="note">ship bar: false &lt; 5/100 · recall &ge; 0.80 · caught &ge; 0.60</span></div>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Base / training</th><th class="num">False clues /100</th><th class="num">Clue recall</th><th class="num">Caught</th><th class="num">Peak RAM</th><th class="num">p95 latency</th></tr></thead>
+<tbody>
+<tr><td class="mn">Liquid d1-2B tuned (r3 s900)<span class="mid">tomvaillant/d1-2b-spotlight-r3</span></td><td>LiquidAI/d1-2B (LFM3-VL-2B) · local MPS ($0)</td><td class="num good">0.00</td><td class="num st good">0.884 (61/69)</td><td class="num good">0.78 (39/50)</td><td class="num">6.55 GB</td><td class="num">1.46 s</td></tr>
+<tr><td class="mn">Kev 4B tuned (r7)<span class="mid">tomvaillant/kev-4b-spotlight-r7-full</span></td><td>jaredpalmer/kev-4b (Qwen3.5-4B) · RunPod H100</td><td class="num good">4.49</td><td class="num st good">0.812 (56/69)</td><td class="num good">0.78 (39/50)</td><td class="num">11.9 GB</td><td class="num">2.81 s</td></tr>
+<tr><td class="mn">Kev 4B WiSE r9&rarr;r7 (&alpha;=0.4)<span class="mid">weight interpolation check</span></td><td>Interpolated Kev r9 &amp; r7</td><td class="num crit">13.48</td><td class="num">0.88</td><td class="num">0.78</td><td class="num dim">—</td><td class="num dim">—</td></tr>
+</tbody></table></div>
+<p class="dim" style="font-size:12.5px;margin-top:10px">Holdout organisations: EFF, Linux Foundation, OSI, OpenJS, Rust. All candidate selection occurred on eval-dev; the holdout was run once per candidate. Jev (<code>typesafe/jev-1.13</code>) was used as the frontier reference and blind label drafter alongside Codex (adjudicated against excerpt text); it was not scored as a ranked row on this holdout.</p></section>
+
+<section><div class="sh"><span class="n">02</span><h2>Development split (eval-dev, 85 leads, 5 orgs)</h2><span class="note">includes untuned Liquid d1-2B baseline</span></div>
+<div class="tw"><table>
+<thead><tr><th>Model / step</th><th>Training data</th><th class="num">False clues /100</th><th class="num">Clue recall</th><th class="num">Caught</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td class="mn">Liquid d1-2B stock<span class="mid">LiquidAI/d1-2B (untuned)</span></td><td>0 rows</td><td class="num crit">10.59</td><td class="num crit">0.46 (26/56)</td><td class="num">0.77 (37/48)</td><td>q3 source-type agreement 0.30</td></tr>
+<tr><td class="mn">Liquid d1-2B e1</td><td>712 rows (Kev r7 train), 1 epoch, 690 s</td><td class="num good">0.00</td><td class="num">0.64</td><td class="num">0.73</td><td>+18 pts recall vs stock; 0 false clues</td></tr>
+<tr><td class="mn">Liquid d1-2B WiSE .25</td><td>0.75&times;e1 + 0.25&times;r2 interpolation</td><td class="num good">0.00</td><td class="num">0.768</td><td class="num">0.67</td><td>Selected by lowest worst ECE on 49 dev rows</td></tr>
+<tr><td class="mn">Liquid d1-2B tuned (r3 s900)</td><td>Continued from WiSE .25, 225-row targeted union</td><td class="num good">2.35</td><td class="num">0.768</td><td class="num good">0.81 (39/48)</td><td>Shipped candidate; q5 ECE 0.153 on holdout</td></tr>
+<tr><td class="mn">Kev 4B tuned (r7)</td><td>+415 weak-class rows + replay on H100</td><td class="num good">1.18</td><td class="num">0.75 (42/56)</td><td class="num">0.77 (37/48)</td><td>Previous shipped candidate</td></tr>
+<tr><td class="mn">Kev 4B stock (reference)</td><td>Untuned release on earlier 60-lead real-dev</td><td class="num dim">—</td><td class="num dim">0.483 acc*</td><td class="num dim">—</td><td>*Different split (n=60 real dev); not K0 scorecard</td></tr>
+</tbody></table></div></section>
+
+<section><div class="sh"><span class="n">03</span><h2>Caveats &amp; provenance</h2></div>
+<div class="g2">
+<div class="card"><h3 style="margin:0 0 10px;font-size:14px">Methodological limits</h3><ul>
+<li><b>Moderate confidence on holdout lift:</b> d1-2B holdout recall (0.884) was substantially higher than eval-dev (0.768), indicating split variance across the 5-org groups (n=89 leads is small).</li>
+<li><b>Premise clues stay weak:</b> Every tested decision model scored 2–3 of 8 on premise clues in holdout and 0–2 of 10 on eval-dev.</li>
+<li><b>No free transfer outside triage:</b> Later Nov 2 checks on fact-check and ingest duties found tuned d1-2B tied stock (86% claim-passage, 88% ingest) and showed date/scope blind spots (e.g. stale 2018 text rated supports 0.99).</li>
+<li><b>Per-question calibration misses:</b> d1-2B r3 passed all four ship-bar metrics on holdout but slightly missed the q5 ECE cap (0.153 vs 0.150 max); Kev r7 missed three per-question checks (q6 ECE 0.156, c1 order agreement 0.81, c1 gold agreement 0.57).</li>
+</ul></div>
+<div class="card"><h3 style="margin:0 0 10px;font-size:14px">What is &amp; is not on record</h3><ul>
+<li><b>Jev (<code>typesafe/jev-1.13</code>):</b> Served as the frontier triage reference and blind label drafter (with Codex; disagreements adjudicated against excerpt text). No ranked Jev holdout row was logged in the archived summaries.</li>
+<li><b>Untuned holdout baselines:</b> Untuned d1-2B was evaluated on eval-dev (85 leads) only; untuned Kev 4B was evaluated on the earlier 60-lead real-dev set only.</li>
+<li><b>Artifact retention:</b> Figures come from the preserved internal evidence ledger (<code>fine-tuning/evidence/models/d1-2b-and-kev-4b.md</code> and <code>tuning/data-volume-vs-gain.md</code>); raw per-lead JSON dumps from the Oct 2026 runs were not retained in Git.</li>
+<li><b>Not a rolling leaderboard:</b> Preserved as a fixed Oct 2026 study; a future comparison will run stock d1-2B, tuned d1-2B, Kev 4B, and Jev side by side on a versioned public JSON suite.</li>
+</ul></div></div></section>
+</div>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<!-- property-signal:start -->
+<!-- Shared Buried Signals property signature; synced by scripts/sync-property-signal.py. -->
+<aside class="bs-property-signal" aria-label="Buried Signals network" lang="en">
+  <div class="bs-property-signal__content">
+  <bs-property-radar class="bs-property-signal__radar" aria-hidden="true">
+    <svg viewBox="0 0 400 200" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="0.5" opacity="0.12">
+        <circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="120"/>
+        <circle cx="200" cy="200" r="180"/><circle cx="200" cy="200" r="240"/>
+      </g>
+      <circle cx="200" cy="198" r="2.8" fill="#D4A853"/>
+    </svg>
+  </bs-property-radar>
+  <a class="bs-property-signal__owner" href="https://buriedsignals.com/">Buried Signals</a>
+  <nav class="bs-property-signal__switch" aria-label="Reading format">
+    <a href="/" aria-current="true"><span aria-hidden="true">◉</span> Human</a>
+    <a href="/llms.txt" rel="alternate" type="text/plain"><span aria-hidden="true">○</span> Machine</a>
+  </nav>
+  </div>
+</aside>
+<!-- property-signal:end -->
+</body></html>

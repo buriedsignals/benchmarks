@@ -1013,9 +1013,10 @@ def render_html(payload: dict[str, Any]) -> str:
 
     tpl = Path(__file__).resolve().parent / "templates"
     head = (tpl / "head.html").read_text(encoding="utf-8")
+    decisions = (tpl / "decisions.html").read_text(encoding="utf-8")
     models = (tpl / "models.html").read_text(encoding="utf-8")
     footer = (tpl / "footer.html").read_text(encoding="utf-8")
-    return head + models + category_html + footer
+    return head + category_html + decisions + models + footer
 
 
 def ratio(value: Any) -> str:

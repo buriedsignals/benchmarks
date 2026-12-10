@@ -1,6 +1,6 @@
 # Buried Signals Benchmarks
 
-> Public benchmarks of tools used in open-source investigation: web scraping, search, knowledge lookup, social media collection, browser automation, and PDF/OCR extraction. The site also preserves a completed July 2026 OSINT language-model study.
+> Public benchmarks of tools used in open-source investigation: web scraping, search, knowledge lookup, social media collection, browser automation, and PDF/OCR extraction. The site also preserves fixed model studies: the October 2026 Spotlight decision-model study (Liquid d1-2B vs Kev 4B) and the archived July 2026 OSINT language-model study.
 
 ## What this site tells you
 
@@ -19,7 +19,8 @@ The model study is a fixed historical result, not a rolling leaderboard or a cla
 ## Reports and source material
 
 - [Tool and model reports](https://benchmarks.buriedsignals.com/)
-- [Fixed July 2026 OSINT model study](https://benchmarks.buriedsignals.com/model-benchmark-2026-07-06.html)
+- [Fixed October 2026 Spotlight decision-model study](https://benchmarks.buriedsignals.com/decision-model-benchmark-2026-10-28.html)
+- [Archived July 2026 OSINT model study](https://benchmarks.buriedsignals.com/model-benchmark-2026-07-06.html)
 - [Methodology](https://github.com/buriedsignals/benchmarks/blob/main/docs/methodology.md)
 - [Tool cases](https://github.com/buriedsignals/benchmarks/tree/main/cases)
 - [Model study inputs](https://github.com/buriedsignals/benchmarks/tree/main/data/model-benchmark-2026-07-06)
