@@ -1018,11 +1018,7 @@ def render_html(payload: dict[str, Any]) -> str:
         cat_title = html.escape(category_title(category))
         category_sections.append(
             f"<section class='category' id='{html.escape(category)}'>"
-            "<div class='file-rule'>"
-            "<span class='file-rule__left'><span class='file-rule__no' aria-hidden='true'></span><span class='file-rule__line'></span></span>"
-            f"<h2 class='section-eyebrow'>{cat_title}</h2>"
-            "<span class='file-rule__right'><span class='file-rule__line'></span><span class='file-rule__reg' aria-hidden='true'></span></span>"
-            "</div>"
+            f"<h2 class='section-title'>{cat_title}</h2>"
             f"<div class='section-intro'>{fairness_html}</div>"
             f"{task_brief_html(category)}"
             "<div class='chart lb lb-tool' aria-label='Tool leaderboard'>"
