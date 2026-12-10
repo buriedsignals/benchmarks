@@ -418,8 +418,28 @@
         "scrape",
         "{url}",
         "--format",
+        "markdown"
+      ]
+    },
+    {
+      "id": "firecrawl_stealth",
+      "label": "Firecrawl scrape (stealth)",
+      "categories": [
+        "scraping"
+      ],
+      "requires_executables": [
+        "firecrawl"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "firecrawl",
+        "scrape",
+        "{url}",
+        "--format",
         "markdown",
-        "--only-main-content"
+        "--proxy",
+        "stealth"
       ]
     },
     {

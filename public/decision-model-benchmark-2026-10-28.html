@@ -364,7 +364,7 @@
           </tbody>
         </table>
       </div>
-      <p class="footnote">Holdout organisations: EFF, Linux Foundation, OSI, OpenJS, Rust. All candidate selection occurred on eval-dev; the holdout was run once per candidate. Jev (<code>typesafe/jev-1.13</code>) was used as the frontier reference and blind label drafter alongside Codex (adjudicated against excerpt text); it was not scored as a ranked row on this holdout.</p>
+      <p class="footnote">Holdout organisations: EFF, Linux Foundation, OSI, OpenJS, Rust. All candidate selection occurred on eval-dev; the holdout was run once per candidate. Jev (<code>typesafe/jev-1.13</code>) was tested on the earlier Oct 23 acceptance dev split (see No. 04 below) and used as a blind label drafter alongside Codex on this holdout.</p>
     </section>
 
     <section>
@@ -443,6 +443,51 @@
     <section>
       <div class="file-rule">
         <span class="file-rule__left"><span class="file-rule__no" aria-hidden="true"></span><span class="file-rule__line"></span></span>
+        <h2 class="section-eyebrow">Earlier Frontier Reference · Jev 1.13 vs Rules (Oct 23 Dev Split)</h2>
+        <span class="file-rule__right"><span class="file-rule__line"></span><span class="file-rule__reg" aria-hidden="true"></span></span>
+      </div>
+      <p class="section-note">Separate split (<code>spotlight/evals/decision-acceptance/results/dev-2026-10-23.json</code>): synthetic <code>company-a</code> (23 leads, 11 planted clues) + 5 unlabelled real cases (66 leads). Not directly comparable to the Oct 28 5-org holdout above.</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Contender</th>
+              <th>Route / cost</th>
+              <th class="num">Clue recall (company-a)</th>
+              <th class="num">False clues /100</th>
+              <th class="num">Lost keep-leads</th>
+              <th class="num">Verified / failed flagged</th>
+              <th class="num">p95 latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mn">Jev 1.13<span class="mid">typesafe/jev-1.13 · OpenRouter ZDR</span></td>
+              <td>$0.0178 / 100 leads ($0.0159 / 90 reqs)</td>
+              <td class="num st good">1.000 (11/11)</td>
+              <td class="num good">0.00</td>
+              <td class="num crit">27 / 72</td>
+              <td class="num warn">94.2% / 93.3%</td>
+              <td class="num good">399 ms</td>
+            </tr>
+            <tr>
+              <td class="mn">Rules baseline<span class="mid">deterministic rules only</span></td>
+              <td>Local ($0)</td>
+              <td class="num">0.545 (6/11)</td>
+              <td class="num good">0.00</td>
+              <td class="num good">0 / 72</td>
+              <td class="num">53.8% / 53.3%</td>
+              <td class="num dim">&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">On <code>company-a</code>, Jev caught all 11 planted clues (including premise, <code>c2_new_actor</code>, and <code>c3_change</code>) at 284 ms mean / 399 ms p95 latency. However, under the pre-Oct-26 set-aside rules, Jev over-flagged nearly all real-case leads (94.2% of verified claims vs 93.3% of failed claims) and lost 27 of 72 keep-leads — which prompted Spotlight to switch Research triage to flag-only and train local calibrated models (Kev 4B, Liquid d1-2B).</p>
+    </section>
+
+    <section>
+      <div class="file-rule">
+        <span class="file-rule__left"><span class="file-rule__no" aria-hidden="true"></span><span class="file-rule__line"></span></span>
         <h2 class="section-eyebrow">Caveats &amp; Provenance</h2>
         <span class="file-rule__right"><span class="file-rule__line"></span><span class="file-rule__reg" aria-hidden="true"></span></span>
       </div>
@@ -459,7 +504,7 @@
         <div class="card">
           <h3>What is &amp; is not on record</h3>
           <ul>
-            <li><b>Jev (<code>typesafe/jev-1.13</code>):</b> Served as the frontier triage reference and blind label drafter (with Codex; disagreements adjudicated against excerpt text). No ranked Jev holdout row was logged in the archived summaries.</li>
+            <li><b>Jev (<code>typesafe/jev-1.13</code>):</b> Scored on the Oct 23 dev acceptance split (<code>dev-2026-10-23.json</code>, shown in No. 04 above) where it hit 100% clue recall on <code>company-a</code> at 399 ms p95 but lost 27/72 keep-leads under the older set-aside rules. On the later Oct 28 5-org holdout, Jev served as blind label drafter alongside Codex and was not scored as a ranked holdout row.</li>
             <li><b>Untuned holdout baselines:</b> Untuned d1-2B was evaluated on eval-dev (85 leads) only; untuned Kev 4B was evaluated on the earlier 60-lead real-dev set only.</li>
             <li><b>Artifact retention:</b> Figures come from the preserved internal evidence ledger (<code>fine-tuning/evidence/models/d1-2b-and-kev-4b.md</code> and <code>tuning/data-volume-vs-gain.md</code>); raw per-lead JSON dumps from the Oct 2026 runs were not retained in Git.</li>
             <li><b>Not a rolling leaderboard:</b> Preserved as a fixed Oct 2026 study; a future comparison will run stock d1-2B, tuned d1-2B, Kev 4B, and Jev side by side on a versioned public JSON suite.</li>
