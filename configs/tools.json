@@ -656,6 +656,28 @@
       ]
     },
     {
+      "id": "readanydoc",
+      "label": "ReadAnyDoc",
+      "categories": [
+        "pdf_extraction"
+      ],
+      "requires_env": [
+        "ANTHROPIC_API_KEY"
+      ],
+      "requires_executables": [
+        "uvx"
+      ],
+      "paid": true,
+      "network": true,
+      "command": [
+        "python3",
+        "scripts/adapters/readanydoc_parse.py",
+        "{path}",
+        "{page_range}",
+        "{timeout_seconds}"
+      ]
+    },
+    {
       "id": "ocria_nano",
       "label": "OCRia-nano-1 (LiteParse)",
       "categories": [

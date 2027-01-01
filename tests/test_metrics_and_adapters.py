@@ -76,3 +76,40 @@ def test_firecrawl_search_pins_web_source_explicitly():
     assert "--sources" in captured["cmd"]
     idx = captured["cmd"].index("--sources")
     assert captured["cmd"][idx + 1] == "web"
+
+
+def test_readanydoc_adapter_pages_metrics_and_empty_output(monkeypatch, capsys):
+    import importlib.util
+
+    adapter_path = (
+        Path(__file__).resolve().parents[1]
+        / "scripts"
+        / "adapters"
+        / "readanydoc_parse.py"
+    )
+    spec = importlib.util.spec_from_file_location("readanydoc_adapter", adapter_path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+
+    assert mod.one_based_pages("0-2,5") == "1,2,3,6"
+    assert mod.metrics_line("3 pages, 7 model calls, $?, 9.0 s") == "[bench metrics] pages=3"
+
+    def run_with(stdout):
+        stderr = "3 pages, 7 model calls, $0.0123, 41.0 s\n"
+        done = subprocess.CompletedProcess([], 0, stdout=stdout, stderr=stderr)
+        with mock.patch.object(mod.subprocess, "run", return_value=done) as run:
+            return mod.main(), run.call_args.args[0]
+
+    monkeypatch.setattr(mod.sys, "argv", ["readanydoc_parse.py", "a.pdf", "0-2", "300"])
+    code, command = run_with("# Title\n")
+    out = capsys.readouterr()
+    assert code == 0
+    assert command[-2:] == ["--pages", "1,2,3"]
+    assert "# Title" in out.out
+    metrics = adapter_metrics(out.err)
+    assert metrics["pages"] == 3
+    assert metrics["cost_dollars"] == 0.0123
+
+    # A page that could not be read must not count as a pass.
+    assert run_with("\n")[0] == 1
